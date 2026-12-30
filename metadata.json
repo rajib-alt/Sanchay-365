@@ -1,0 +1,6 @@
+{
+  "name": "Sanchay 365",
+  "description": "A warm cream paper ledger for the 365-day BDT savings challenge with daily confirmation locks, 365 unique inspirations, visual progress charts, and private GitHub Gist sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

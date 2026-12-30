@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FBF8F3;
+  --color-parchment: #F2ECE2;
+  --color-parchment-deep: #E8E0D2;
+  --color-rule: #DDD5C7;
+  --color-rule-strong: #C9BFAE;
+  --color-ink: #1F1D1A;
+  --color-ink-secondary: #4B463F;
+  --color-ink-muted: #6B645B;
+  --color-ledger: #1B4D3E;
+  --color-ledger-hover: #143B2F;
+  --color-ledger-soft: #E8F0EC;
+  --color-brass: #8C6A2E;
+  --color-brass-soft: #F4EDE0;
+  --color-danger: #9B2C2C;
+  --color-danger-soft: #F9ECEC;
+
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--color-ledger);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-ledger);
+    outline-offset: 2px;
+  }
+}
+
+.paper-grain {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(rgba(31, 29, 26, 0.025) 0.7px, transparent 0.7px);
+  background-size: 20px 20px;
+}
+
+.ledger-ruled-subtle {
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgba(221, 213, 199, 0.5) 100%);
+  background-size: 100% 34px;
+}
+
+@keyframes ledger-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-ledger-in {
+  animation: ledger-fade-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ledger-in {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
